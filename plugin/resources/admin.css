@@ -1,0 +1,9 @@
+.toplevel_page_openvision #wpcontent { padding-inline-start: 0; }
+.toplevel_page_openvision #wpbody-content { padding-bottom: 0; }
+.toplevel_page_openvision #wpfooter { display: none; }
+#openvision-frame { display: block; width: 100%; height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)); border: 0; background: #f4f2ec; }
+[data-openvision-theme='dark'] #openvision-frame { background: #0c0c0b; }
+@media (max-width: 782px) { #openvision-frame { height: calc(100vh - 46px); } }
+/* Below the media window (160000), above the admin bar (99999). */
+.openvision-focus #openvision-frame { position: fixed; inset: 0; z-index: 100000; height: 100vh; }
+.openvision-focus { overflow: hidden; }

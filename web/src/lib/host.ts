@@ -1,0 +1,29 @@
+interface WpMediaFrame {
+  on(event: string, listener: () => void): void;
+  open(): void;
+  state(): { get(key: 'selection'): { toJSON(): Array<{ id: number; url: string }> } };
+}
+
+declare global {
+  interface Window {
+    /** What `OpenVision\Admin::app()` hands to the interface. */
+    openvision: { rest: string; nonce: string; lang: 'de' | 'en'; base: string; shop: boolean; maxUpload: number };
+    /** On the WordPress screen around this document (`resources/admin.js`). */
+    openvisionFrame?: { route(hash: string, focus: boolean): void; toggleTheme(): void };
+  }
+}
+
+export const host = window.openvision;
+
+/** An image from the media library, chosen in the media window of the WordPress screen around this document. */
+export function pickImage(title: string): Promise<{ id: number; url: string } | null> {
+  const wp = (window.parent as unknown as { wp?: { media?: (options: object) => WpMediaFrame } }).wp;
+  if (!wp?.media) return Promise.resolve(null);
+  const frame = wp.media({ title, multiple: false, library: { type: 'image' } });
+  return new Promise((resolve) => {
+    frame.on('select', () => resolve(frame.state().get('selection').toJSON()[0] ?? null));
+    // `close` comes before `select`.
+    frame.on('close', () => window.setTimeout(() => resolve(null), 0));
+    frame.open();
+  });
+}
