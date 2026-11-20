@@ -1,0 +1,41 @@
+{
+  "configurator": {
+    "enabled": true, "basePrice": 100,
+    "steps": [
+      { "id": "size", "title": "Size", "multiple": false, "required": true, "only": [], "options": [
+        { "id": "small", "label": "Small", "price": 0, "only": [], "selected": true },
+        { "id": "large", "label": "Large", "price": 50.5, "only": [], "selected": false }
+      ] },
+      { "id": "legs", "title": "Legs", "multiple": false, "required": true, "only": [], "options": [
+        { "id": "wood", "label": "Wood", "price": 20, "only": [], "selected": false },
+        { "id": "brass", "label": "Brass", "price": 95, "only": ["large"], "selected": false }
+      ] },
+      { "id": "polish", "title": "Polish", "multiple": false, "required": true, "only": ["brass"], "options": [
+        { "id": "matt", "label": "Matt", "price": -5, "only": [], "selected": false }
+      ] },
+      { "id": "extras", "title": "Extras", "multiple": true, "required": false, "only": [], "options": [
+        { "id": "lamp", "label": "Lamp", "price": 9.99, "only": [], "selected": false },
+        { "id": "drawer", "label": "Drawer", "price": 30, "only": [], "selected": false },
+        { "id": "tray", "label": "Tray", "price": 7, "only": ["drawer"], "selected": false }
+      ] }
+    ]
+  },
+  "valid": [
+    { "selection": { "size": ["small"], "legs": ["wood"] }, "extra": 20, "lines": 2 },
+    { "selection": { "size": ["large"], "legs": ["brass"], "polish": ["matt"], "extras": ["lamp", "drawer"] }, "extra": 180.49, "lines": 4 },
+    { "selection": { "size": ["small"], "legs": ["wood"], "extras": [] }, "extra": 20, "lines": 2 }
+  ],
+  "invalid": {
+    "nothing": {},
+    "a required step is missing": { "size": ["small"] },
+    "an option without its condition": { "size": ["small"], "legs": ["brass"], "polish": ["matt"] },
+    "a condition within the same step": { "size": ["small"], "legs": ["wood"], "extras": ["drawer", "tray"] },
+    "a step that does not apply": { "size": ["large"], "legs": ["wood"], "polish": ["matt"] },
+    "a step that applies is missing": { "size": ["large"], "legs": ["brass"] },
+    "two where one is allowed": { "size": ["small", "large"], "legs": ["wood"] },
+    "the same one twice": { "size": ["small"], "legs": ["wood"], "extras": ["lamp", "lamp"] },
+    "an unknown option": { "size": ["tiny"], "legs": ["wood"] },
+    "an unknown step": { "size": ["small"], "legs": ["wood"], "colour": ["red"] },
+    "text instead of a list": { "size": "small", "legs": ["wood"] }
+  }
+}
