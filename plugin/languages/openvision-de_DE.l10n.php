@@ -1,0 +1,26 @@
+<?php
+/* German texts of the PHP part. The interface and the scenes have theirs in web/src/lib/i18n.ts and web/src/scene/text.ts. */
+return ['domain' => 'openvision', 'language' => 'de_DE', 'messages' => [
+    'Configure' => 'Konfigurieren',
+    'Files' => 'Dateien',
+    'No file arrived. It may be larger than the server allows.' => 'Es kam keine Datei an. Vielleicht ist sie größer, als der Server erlaubt.',
+    'Open' => 'Öffnen',
+    'OpenVision needs JavaScript.' => 'OpenVision braucht JavaScript.',
+    'OpenVision: there is no scene with the number %d. Only editors see this message.' => 'OpenVision: Es gibt keine Szene mit der Nummer %d. Diesen Hinweis sehen nur Redakteure.',
+    'Option' => 'Option',
+    'Please configure this product first.' => 'Bitte konfiguriere dieses Produkt zuerst.',
+    'Scenes' => 'Szenen',
+    'The 3D scene could not be loaded.' => 'Die 3D-Szene konnte nicht geladen werden.',
+    'The interface of OpenVision has not been built. Run bin/build.sh.' => 'Die Oberfläche von OpenVision wurde noch nicht gebaut. Führe bin/build.sh aus.',
+    'The scene arrived incomplete and was not saved.' => 'Die Szene kam unvollständig an und wurde nicht gespeichert.',
+    'This 3D scene needs JavaScript.' => 'Diese 3D-Szene braucht JavaScript.',
+    'This configuration is not complete. Save the scene and try again.' => 'Diese Konfiguration ist nicht vollständig. Speichere die Szene und versuche es noch einmal.',
+    'This entry no longer exists.' => 'Diesen Eintrag gibt es nicht mehr.',
+    'This scene has a product already.' => 'Diese Szene hat schon ein Produkt.',
+    'Untitled scene' => 'Szene ohne Namen',
+    'WooCommerce is not active.' => 'WooCommerce ist nicht aktiv.',
+    'You are not allowed to create products.' => 'Du darfst keine Produkte anlegen.',
+    'You are not allowed to delete this file.' => 'Du darfst diese Datei nicht löschen.',
+    'You are not allowed to open OpenVision.' => 'Du darfst OpenVision nicht öffnen.',
+    '“%s” can no longer be ordered with these options. Please configure it again.' => '„%s“ kann mit diesen Optionen nicht mehr bestellt werden. Bitte konfiguriere es neu.',
+]];
