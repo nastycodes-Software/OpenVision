@@ -36,6 +36,8 @@ Each script explains itself with `--help`; for `bin/local-wp.sh` it is `-h`.
 |---------|---------|
 | `bin/check.sh` | Syntax of PHP, types, and the self-check of prices and animation. With `--site` also the self-check in WordPress |
 | `bin/build.sh` | Builds the interface and packs `build/openvision-<version>.zip` |
+| `bin/test-package.sh` | Runs [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the ZIP. It has to be free of errors and warnings |
+| `bin/i18n.sh` | Updates the German translation of the PHP part |
 | `bin/local-wp.sh` | WP-CLI for the LocalWP site. `OPENVISION_WP_PATH` chooses another site |
 
 In `web/`:
@@ -71,7 +73,7 @@ There is no development server: the interface needs the login and the configurat
 |------------------|------|
 | In the interface | `web/src/lib/i18n.ts` |
 | In the scene | `web/src/scene/text.ts` |
-| In PHP | `__('…', 'openvision')`, German in `plugin/languages/openvision-de_DE.l10n.php` |
+| In PHP | `__('…', 'openvision')`, then run `bin/i18n.sh` and translate it in `plugin/languages/openvision-de_DE.po` |
 
 ### A setting of a scene
 
@@ -106,8 +108,11 @@ There are no tests of the interface yet. Before a release, click through this on
 1. Set the version in `plugin/openvision.php` (twice), `plugin/readme.txt` and `web/package.json`.
    `bin/build.sh` stops if they differ.
 2. Add the changes to the changelog in `plugin/readme.txt`, and update [ROADMAP.md](ROADMAP.md).
-3. Commit. Run `bin/check.sh --site`, `bin/build.sh` and the round above.
+3. Commit. Run `bin/check.sh --site`, `bin/build.sh`, `bin/test-package.sh` and the round above.
 4. Push, and start the workflow "Release" on GitHub (Actions > Release > Run workflow). It builds the
    ZIP and publishes it as the release `v<version>`, before 1.0 as a pre-release.
    The dialog behind the version at the bottom of the interface shows the number of this build and its
    commit.
+
+`.wordpress-org` contains the icons, banners and screenshots for the page on WordPress.org. They are not
+part of the ZIP. `readme.txt` has the captions of the screenshots.

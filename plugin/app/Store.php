@@ -251,6 +251,7 @@ final class Store
         }
         $query = ['post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'DESC'];
 
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- By key, over the index of WordPress, and only in the interface.
         return array_values(array_filter(array_map([self::class, 'asset'], get_posts($query + ($ids === null ? ['meta_key' => self::ASSET] : ['post__in' => $ids])))));
     }
 

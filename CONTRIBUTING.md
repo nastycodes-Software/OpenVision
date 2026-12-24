@@ -9,7 +9,7 @@ This page is about what a change has to fulfil.
 2. Extend the tests if the change contains a rule: a right, a condition, a price. Rules of the
    configurator belong in `tests/configurator.json`, which PHP and the browser both have to pass.
 3. Update the documentation. New filters and events belong in [docs/API.md](docs/API.md).
-4. Add new texts in English and German.
+4. Add new texts in English and German. Run `bin/i18n.sh` if they are in PHP.
 5. Run `bin/check.sh --site`.
 6. Look at the changed screens in light, dark, and at the width of a phone.
 

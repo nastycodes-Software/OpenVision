@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenVision\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: de_DE\n"
+"X-Domain: openvision\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app/Shop.php:53
+msgid "Configure"
+msgstr "Konfigurieren"
+
+#: app/Admin.php:29
+msgid "Files"
+msgstr "Dateien"
+
+#: app/Store.php:291
+msgid "No file arrived. It may be larger than the server allows."
+msgstr "Es kam keine Datei an. Vielleicht ist sie größer, als der Server erlaubt."
+
+#: app/Admin.php:15
+msgid "Open"
+msgstr "Öffnen"
+
+#: app/Admin.php:24
+msgid "OpenVision needs JavaScript."
+msgstr "OpenVision braucht JavaScript."
+
+#. translators: %d: number of the scene in the shortcode
+#: app/Front.php:22
+#, php-format
+msgid "OpenVision: there is no scene with the number %d. Only editors see this message."
+msgstr "OpenVision: Es gibt keine Szene mit der Nummer %d. Diesen Hinweis sehen nur Redakteure."
+
+#: app/Shop.php:231
+#: app/Shop.php:244
+msgid "Option"
+msgstr "Option"
+
+#: app/Shop.php:198
+msgid "Please configure this product first."
+msgstr "Bitte konfiguriere dieses Produkt zuerst."
+
+#: app/Admin.php:28
+#: app/Store.php:19
+msgid "Scenes"
+msgstr "Szenen"
+
+#: app/Front.php:42
+msgid "The 3D scene could not be loaded."
+msgstr "Die 3D-Szene konnte nicht geladen werden."
+
+#: app/Admin.php:23
+msgid "The interface of OpenVision has not been built. Run bin/build.sh."
+msgstr "Die Oberfläche von OpenVision wurde noch nicht gebaut. Führe bin/build.sh aus."
+
+#: app/Store.php:87
+msgid "The scene arrived incomplete and was not saved."
+msgstr "Die Szene kam unvollständig an und wurde nicht gespeichert."
+
+#: app/Front.php:47
+msgid "This 3D scene needs JavaScript."
+msgstr "Diese 3D-Szene braucht JavaScript."
+
+#: app/Shop.php:124
+msgid "This configuration is not complete. Save the scene and try again."
+msgstr "Diese Konfiguration ist nicht vollständig. Speichere die Szene und versuche es noch einmal."
+
+#: app/Store.php:340
+msgid "This entry no longer exists."
+msgstr "Diesen Eintrag gibt es nicht mehr."
+
+#: app/Shop.php:128
+msgid "This scene has a product already."
+msgstr "Diese Szene hat schon ein Produkt."
+
+#: app/Store.php:93
+msgid "Untitled scene"
+msgstr "Szene ohne Namen"
+
+#: app/Shop.php:113
+msgid "WooCommerce is not active."
+msgstr "WooCommerce ist nicht aktiv."
+
+#: app/Shop.php:117
+msgid "You are not allowed to create products."
+msgstr "Du darfst keine Produkte anlegen."
+
+#: app/Store.php:335
+msgid "You are not allowed to delete this file."
+msgstr "Du darfst diese Datei nicht löschen."
+
+#: app/Admin.php:57
+msgid "You are not allowed to open OpenVision."
+msgstr "Du darfst OpenVision nicht öffnen."
+
+#. translators: %s: name of the product
+#: app/Shop.php:223
+#, php-format
+msgid "“%s” can no longer be ordered with these options. Please configure it again."
+msgstr "„%s“ kann mit diesen Optionen nicht mehr bestellt werden. Bitte konfiguriere es neu."
+
+#. Plugin Name of the plugin
+#: openvision.php
+msgid "OpenVision"
+msgstr "OpenVision"
+
+#. Plugin URI of the plugin
+#: openvision.php
+msgid "https://github.com/nastycodes-Software/OpenVision"
+msgstr "https://github.com/nastycodes-Software/OpenVision"
+
+#. Description of the plugin
+#: openvision.php
+msgid "Interactive 3D scenes for your site: import models, set materials, light and animations in a visual editor, and build product configurators that calculate prices and sell through WooCommerce. Embedded with a shortcode."
+msgstr "Interaktive 3D-Szenen für deine Website: Modelle importieren, Materialien, Licht und Animationen in einem visuellen Editor einstellen und Produktkonfiguratoren bauen, die Preise berechnen und über WooCommerce verkaufen. Eingebunden mit einem Shortcode."
+
+#. Author of the plugin
+#: openvision.php
+msgid "nasty.codes Software"
+msgstr "nasty.codes Software"
+
+#. Author URI of the plugin
+#: openvision.php
+msgid "https://nasty.codes"
+msgstr "https://nasty.codes"

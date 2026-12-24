@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name:       OpenVision
- * Plugin URI:        https://nasty.codes
+ * Plugin URI:        https://github.com/nastycodes-Software/OpenVision
  * Description:       Interactive 3D scenes for your site: import models, set materials, light and animations in a visual editor, and build product configurators that calculate prices and sell through WooCommerce. Embedded with a shortcode.
  * Version:           0.1.0
  * Requires at least: 6.6
@@ -13,6 +13,8 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       openvision
  * Domain Path:       /languages
+ *
+ * @package OpenVision
  */
 
 declare(strict_types=1);
