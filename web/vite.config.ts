@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { cpSync } from 'node:fs';
 import { defineConfig, type Plugin, type UserConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -36,6 +37,24 @@ const shared: UserConfig = {
   resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
 };
 
+/** What is built, for the dialog with the version. Null without Git, for example in an archive of the sources. */
+function build() {
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: path.resolve(import.meta.dirname, '..'), encoding: 'utf8', stdio: 'pipe' }).trim();
+  try {
+    const [commit, subject] = git('log', '-1', '--format=%h%n%s').split('\n');
+    return {
+      // Set by .github/workflows/release.yml.
+      number: process.env.OPENVISION_BUILD || null,
+      commit,
+      subject,
+      date: new Date().toISOString(),
+      isModified: git('status', '--porcelain', '--', 'plugin', 'web') !== '',
+    };
+  } catch {
+    return null;
+  }
+}
+
 /** Two results: the interface as a module, and `--mode scene` one classic script for visitors. */
 export default defineConfig(({ mode }) => mode === 'scene' ? {
   ...shared,
@@ -48,6 +67,7 @@ export default defineConfig(({ mode }) => mode === 'scene' ? {
   },
 } : {
   ...shared,
+  define: { __OPENVISION_BUILD__: JSON.stringify(build()) },
   plugins: [wordpressReact, draco, react(), tailwindcss()],
   build: {
     outDir: '../plugin/dist',

@@ -48,6 +48,20 @@ const de = {
   'Depth': 'Tiefe',
   'Delete “{name}”?': '„{name}“ löschen?',
 
+  // Credits and version
+  'Version {version}': 'Version {version}',
+  'About OpenVision': 'Über OpenVision',
+  'Version': 'Version',
+  'Build': 'Build',
+  '{commit}, with local changes': '{commit}, mit lokalen Änderungen',
+  'Date': 'Datum',
+  'License': 'Lizenz',
+  'Copied': 'Kopiert',
+  'Copy details': 'Angaben kopieren',
+  'Made by {name}': 'Entwickelt von {name}',
+  'Support OpenVision': 'OpenVision unterstützen',
+  'Buy me a coffee': 'Spendier mir einen Kaffee',
+
   // Overview and files
   'Areas of OpenVision': 'Bereiche von OpenVision',
   'Models, light and textures for all scenes.': 'Modelle, Licht und Texturen für alle Szenen.',
