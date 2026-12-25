@@ -4,7 +4,7 @@ Tags: 3d, product configurator, three.js, woocommerce, animation
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Interactive 3D scenes made in a visual editor: import models, set materials, lig
 
 OpenVision puts interactive 3D on your website: products, rooms or anything else. It needs no account, and nothing is loaded from other servers.
 
-**Version 0.1.0 is a preview.** Try it on a copy of your site first.
+**Version 0.1.1 is a preview.** Try it on a copy of your site first.
 
 = Scenes =
 
@@ -40,9 +40,10 @@ OpenVision puts interactive 3D on your website: products, rooms or anything else
 
 == External services ==
 
-OpenVision sends nothing to its author and does not track anybody. Scenes, models and scripts come from your own site. It uses one other service, and only when you ask it to:
+OpenVision sends nothing to its author and does not track anybody. Scenes, models and scripts come from your own site. It uses two other services:
 
 * **Your AI provider.** When you create a scene with AI, your description and the names, sizes and parts of the objects are sent through WordPress to the provider that you have connected there. Files are not sent. Its terms and privacy policy apply.
+* **GitHub.** When an administrator opens the dialog with the version, and twice a day together with the updates of other plugins, your server asks github.com for the newest release of OpenVision, and downloads it when you install it. GitHub receives the IP address of your server. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 
 The interface links to the website of the author, to GitHub and to a page for donations. Nothing is loaded from them.
 
@@ -91,6 +92,11 @@ Not in the scene, but everything in a scene is public, hidden objects and the mo
 5. All scenes, in dark mode.
 
 == Changelog ==
+
+= 0.1.1 =
+* New versions can be installed from the dialog behind the version, and under Plugins.
+* Stage scenes with the AI of WordPress.
+* Fixed: without effects, surfaces were missing on NVIDIA cards.
 
 = 0.1.0 =
 * First version.

@@ -8,7 +8,7 @@
 Interactive 3D scenes for WordPress: products, rooms or anything else. A visual editor for models,
 materials, light and animations, and product configurators that sell through WooCommerce.
 
-> **Version 0.1.0 is a preview.** Try it on a copy of your site first.
+> **Version 0.1.1 is a preview.** Try it on a copy of your site first.
 > [What works and what is missing](docs/ROADMAP.md)
 
 ## What it does
@@ -50,14 +50,17 @@ Requires PHP 8.2 and WordPress 6.6, or later. Download the ZIP of a
 Node 20 and the PHP extension `zip`:
 
 ```bash
-bin/build.sh        # creates build/openvision-0.1.0.zip
+bin/build.sh        # creates build/openvision-0.1.1.zip
 ```
 
 Upload it under Plugins → Add New, activate it, and open **OpenVision**. Or with WP-CLI:
 
 ```bash
-wp plugin install build/openvision-0.1.0.zip --activate
+wp plugin install build/openvision-0.1.1.zip --activate
 ```
+
+New versions appear in OpenVision itself: open the dialog behind the version at the bottom and choose
+**Install**. They are listed under Plugins as well.
 
 The example "Product configurator" shows most of what is possible. How to build one for your own product
 is described in [Configurator](docs/CONFIGURATOR.md).

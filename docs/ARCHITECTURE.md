@@ -35,6 +35,7 @@ How OpenVision is built, and why. For step-by-step instructions see [DEVELOPMENT
 | `Shop` | Product, cart and order. Only registered while WooCommerce is active |
 | `Api` | REST routes for the interface. They only call `Store`, `Shop` and `Assistant` |
 | `Assistant` | What the AI is asked for: the plan of a scene |
+| `Updater` | New versions from the releases on GitHub, which WordPress installs |
 | `Ai` | The AI client of WordPress |
 | `Front` | The shortcode |
 | `Admin` | Menu, and the page that shows the interface |

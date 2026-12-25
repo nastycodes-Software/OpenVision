@@ -80,6 +80,7 @@ final class Admin
             'ai' => Ai::available(),
             'version' => OPENVISION_VERSION,
             ...(current_user_can('manage_options') ? ['system' => ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION]] : []),
+            'update' => Updater::config(),
         ], JSON_HEX_TAG | JSON_HEX_AMP) . ';');
         // The React of WordPress, which dist/ is built against (web/vite.config.ts).
         wp_print_scripts(['react', 'react-dom', 'react-jsx-runtime']);

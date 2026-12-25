@@ -6,8 +6,8 @@ interface WpMediaFrame {
 
 declare global {
   interface Window {
-    /** What `OpenVision\Admin::app()` hands to the interface, `system` to administrators only. */
-    openvision: { rest: string; nonce: string; lang: 'de' | 'en'; base: string; shop: boolean; ai: boolean; maxUpload: number; version: string; system?: { wordpress: string; php: string } };
+    /** What `OpenVision\Admin::app()` hands to the interface, `system` and `update` to administrators only. */
+    openvision: { rest: string; nonce: string; lang: 'de' | 'en'; base: string; shop: boolean; ai: boolean; maxUpload: number; version: string; system?: { wordpress: string; php: string }; update: { url: string; plugin: string; nonce: string } | null };
     /** On the WordPress screen around this document (`resources/admin.js`). */
     openvisionFrame?: { route(hash: string, focus: boolean): void; toggleTheme(): void };
   }

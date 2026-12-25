@@ -1,6 +1,6 @@
 # Roadmap
 
-What OpenVision 0.1.0 can do, what is missing, and what comes next. It is a preview: tested by hand and
+What OpenVision 0.1.1 can do, what is missing, and what comes next. It is a preview: tested by hand and
 with self-checks, but not yet on many sites.
 
 ## State
