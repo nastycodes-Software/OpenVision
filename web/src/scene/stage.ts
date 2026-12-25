@@ -11,8 +11,10 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { CopyShader } from 'three/addons/shaders/CopyShader.js';
 import { clone as cloneWithBones } from 'three/addons/utils/SkeletonUtils.js';
 import { advance, sample, type Playhead } from './animate';
 import { LEVEL, preset } from './environment';
@@ -75,6 +77,10 @@ export class Stage {
   private materials: Materials;
   private generator: THREE.PMREMGenerator;
   private environment: { key: string; target?: { texture: THREE.Texture; dispose(): void } } = { key: '' };
+  /** Without effects the scene is drawn here and then copied: with the antialiasing of the canvas itself, NVIDIA cards leave out surfaces.
+   * three.js only draws finished colours, as on a canvas, into a target that is marked like this. */
+  private picture = Object.assign(new THREE.WebGLRenderTarget(1, 1, { samples: 4, internalFormat: 'RGBA8', colorSpace: THREE.SRGBColorSpace }), { isXRRenderTarget: true });
+  private copy = new FullScreenQuad(new THREE.ShaderMaterial({ ...CopyShader, uniforms: { tDiffuse: { value: this.picture.texture }, opacity: { value: 1 } }, blending: THREE.NoBlending, depthTest: false, depthWrite: false }));
   private composer: { key: string; it: EffectComposer; ao?: GTAOPass; bloom?: UnrealBloomPass } | null = null;
   private ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ depthWrite: false }));
   private loader: GLTFLoader;
@@ -90,7 +96,7 @@ export class Stage {
   private size = { width: 0, height: 0 };
 
   constructor(private host: HTMLElement, content: Content, assets: Asset[], private options: StageOptions) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -294,6 +300,7 @@ export class Stage {
     }
     if (this.composer?.key !== key) {
       this.dropEffects();
+      this.picture.dispose();
       const it = new EffectComposer(this.renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
       it.addPass(new RenderPass(this.scene, this.camera));
       this.composer = { key, it };
@@ -710,7 +717,16 @@ export class Stage {
     if (this.shadows) this.fitShadows();
     this.renderer.shadowMap.needsUpdate = this.shadows;
     this.shadows = false;
-    if (this.composer) this.composer.it.render(0); else this.renderer.render(this.scene, this.camera);
+    if (this.composer) {
+      this.composer.it.render(0);
+      return;
+    }
+    const { x, y } = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    this.picture.setSize(x, y);
+    this.renderer.setRenderTarget(this.picture);
+    this.renderer.render(this.scene, this.camera);
+    this.renderer.setRenderTarget(null);
+    this.copy.render(this.renderer);
   }
 
   private resize(width = this.host.clientWidth, height = this.host.clientHeight) {
@@ -768,6 +784,9 @@ export class Stage {
     this.environment.target?.dispose();
     this.generator.dispose();
     this.dropEffects();
+    this.picture.dispose();
+    this.copy.material.dispose();
+    this.copy.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
