@@ -29,15 +29,17 @@ How OpenVision is built, and why. For step-by-step instructions see [DEVELOPMENT
 
 | Class | Concern |
 |-------|---------|
-| `Plugin` | Hooks, translation, and the filter |
+| `Plugin` | Hooks, translation, and one of the filters |
 | `Store` | Scenes and files: reads, checks and writes them |
 | `Configurator` | The rules of a configurator: what can be chosen together, and what it costs |
 | `Shop` | Product, cart and order. Only registered while WooCommerce is active |
-| `Api` | REST routes for the interface. They only call `Store` and `Shop` |
+| `Api` | REST routes for the interface. They only call `Store`, `Shop` and `Assistant` |
+| `Assistant` | What the AI is asked for: the plan of a scene |
+| `Ai` | The AI client of WordPress |
 | `Front` | The shortcode |
 | `Admin` | Menu, and the page that shows the interface |
 
-There is no Composer: `openvision.php` loads the seven classes by their name.
+There is no Composer: `openvision.php` loads the nine classes by their name.
 
 ## Life of a request
 
@@ -49,6 +51,12 @@ emptied.
 
 **Somebody edits a scene.** The interface reads it with `GET /scenes/{id}` and sends all of it when it is
 saved. The answer is the stored version. An incomplete request is refused, so it cannot empty a scene.
+
+**Somebody uses AI.** The editor puts the chosen file into the scene, measures it, and sends its name, size and
+parts with the wish to `/ai/scene`. The model answers with a plan in words such as "front-left" and
+"close", checked against a schema. `web/src/lib/compose.ts` calculates the scene from it, so nothing stands in the
+object or hides it. The result is one step to undo, and stored like any other change. A further wish only
+asks for what changes in the plan.
 
 The REST routes exist for the interface only. They are not listed in the index of WordPress and may
 change with every version.

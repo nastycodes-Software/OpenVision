@@ -143,6 +143,9 @@ export function removeNode(content: Content, id: string): Content {
   };
 }
 
+/** Without the lights of the scene itself. Those that belong to an object, such as a lamp, stay. */
+export const withoutLights = (content: Content): Content => content.nodes.filter(({ type, parent }) => isLight(type) && parent === '').reduce((now, { id }) => removeNode(now, id), content);
+
 export const removeMaterial = (content: Content, id: string): Content => ({
   ...actionsOf(content, (action) => action.material === id ? { ...action, material: '' } : action),
   materials: content.materials.filter((material) => material.id !== id),

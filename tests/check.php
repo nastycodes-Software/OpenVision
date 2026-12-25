@@ -48,10 +48,26 @@ $check('switched off', null, Configurator::evaluate(['enabled' => false] + $rule
 
 // Nobody without the right reads or writes.
 wp_set_current_user(0);
-foreach (['GET /scenes', 'POST /scenes', 'GET /scenes/1', 'PUT /scenes/1', 'DELETE /scenes/1', 'POST /scenes/1/product', 'GET /assets', 'POST /assets', 'POST /assets/1', 'DELETE /assets/1'] as $route) {
+foreach (['GET /scenes', 'POST /scenes', 'POST /ai/scene', 'GET /scenes/1', 'PUT /scenes/1', 'DELETE /scenes/1', 'POST /scenes/1/product', 'GET /assets', 'POST /assets', 'POST /assets/1', 'DELETE /assets/1'] as $route) {
     $check("visitor: {$route}", 401, $api(...explode(' ', $route))->get_status());
 }
 wp_set_current_user($admin);
+
+// The AI is not asked here. What it may answer is checked instead.
+$plan = [
+    'request' => 'x', 'title' => 'A', 'mood' => 'soft', 'background' => '#ffffff', 'brightness' => 'normal', 'lights' => [['from' => 'left', 'height' => 'high', 'color' => '#ffffff', 'strength' => 'soft']],
+    'camera' => ['from' => 'front', 'height' => 'eye', 'distance' => 'close'], 'motion' => 'none', 'pedestal' => ['shape' => 'none', 'color' => '#ffffff', 'finish' => 'matte'],
+    'objects' => [], 'paint' => [['part' => 'Seat', 'color' => '#ff0000', 'finish' => 'satin']], 'hotspots' => [],
+];
+$read = static fn (array $change, array $parts = ['Seat']): bool => !is_wp_error(OpenVision\Ai::read('```json' . wp_json_encode($change + $plan) . '```', OpenVision\Assistant::schema($parts)));
+$check('a plan', true, $read([]));
+$check('colour that is none', false, $read(['background' => 'red;}']));
+$check('part the model does not have', false, $read([], ['Legs']));
+$check('something extra', false, $read(['script' => 'x']));
+$names = static fn (string $wish): array => array_column(OpenVision\Assistant::asked([['name' => 'Schatten'], ['name' => 'grüne Kugel']], 'Treppe mit Schatten', $wish), 'name');
+$check('thing out of the file name', ['grüne Kugel'], $names('Mit Kugel'));
+$check('thing that was wished for', ['Schatten', 'grüne Kugel'], $names('Schatten und Kugel'));
+$check('neither wish nor subject', 422, $api('POST', '/ai/scene', ['wish' => ' '])->get_status());
 
 try {
     // Text comes back as it was typed, and markup never survives.

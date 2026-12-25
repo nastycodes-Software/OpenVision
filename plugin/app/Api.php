@@ -24,6 +24,8 @@ final class Api
         $route('/scenes/(?P<id>\d+)', 'DELETE', static fn (\WP_REST_Request $request): bool|\WP_Error => Store::delete((int) $request['id']));
         $route('/scenes/(?P<id>\d+)/product', 'POST', static fn (\WP_REST_Request $request): array|\WP_Error => Shop::create((int) $request['id'], $body($request)));
 
+        $route('/ai/scene', 'POST', static fn (\WP_REST_Request $request): array|\WP_Error => Assistant::scene($body($request)));
+
         $route('/assets', 'GET', static fn (): array => Store::assets());
         $route('/assets', 'POST', static fn (): array|\WP_Error => Store::upload(), true);
         $route('/assets/(?P<id>\d+)', 'POST', static fn (\WP_REST_Request $request): array|\WP_Error => Store::adopt((int) $request['id']), true);

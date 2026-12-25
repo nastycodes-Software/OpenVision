@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
-import { Blocks, Boxes, Clapperboard, Copy, Focus, FolderOpen, Globe, Grid2x2, Magnet, MousePointerClick, Move3d, Palette, Pencil, Play, Redo2, Rotate3d, Scale3d, Undo2, X } from 'lucide-react';
+import { Blocks, Boxes, Clapperboard, Copy, Focus, FolderOpen, Globe, Grid2x2, Magnet, MousePointerClick, Move3d, Palette, Pencil, Play, Redo2, Rotate3d, Scale3d, Sparkles, Undo2, X } from 'lucide-react';
 import { AnimationInspector, AnimationsPanel, Timeline, ViewInspector } from '@/components/Animations';
+import { AiDialog } from '@/components/AiDialog';
 import { AssetsPanel } from '@/components/AssetsPanel';
 import { PaneHead, PaneTitle, Segments } from '@/components/Chrome';
 import { ConfiguratorPanel, StepInspector } from '@/components/ConfiguratorPanel';
@@ -27,16 +28,17 @@ import type { Stage } from '@/scene/stage';
 import type { Asset, SceneData, Selection as Choice, Shop, Vec } from '@/scene/types';
 import { copyShortcode, shortcode } from './Overview';
 
-export function SceneEditor({ id }: { id: number }) {
+/** `assist` opens the AI at once, for a new scene. */
+export function SceneEditor({ id, assist }: { id: number; assist: boolean }) {
   const { data, waiting } = useData<[SavedScene, Asset[]]>(`/scenes/${id}`, '/assets');
-  return data ? <Loaded scene={data[0]} library={data[1]} /> : waiting;
+  return data ? <Loaded scene={data[0]} library={data[1]} assist={assist} /> : waiting;
 }
 
 type Tab = 'scene' | 'assets' | 'materials' | 'animations' | 'functions' | 'configurator';
 /** Two lists as one, without doubles. */
 const merge = (list: Asset[], more: Asset[]) => [...more.filter(({ id }) => !list.some((asset) => asset.id === id)), ...list];
 
-function Loaded({ scene, library }: { scene: SavedScene; library: Asset[] }) {
+function Loaded({ scene, library, assist }: { scene: SavedScene; library: Asset[]; assist: boolean }) {
   const { value, set, undo, redo, canUndo, canRedo } = useHistory({ title: scene.title, content: scene.content });
   const { title, content } = value;
   const [saved, setSaved] = useState(value);
@@ -57,6 +59,9 @@ function Loaded({ scene, library }: { scene: SavedScene; library: Asset[] }) {
   const [playing, setPlaying] = useState(false);
   const [offer, setOffer] = useState<{ selection: Choice; image: string } | null>(null);
   const [creating, setCreating] = useState(false);
+  const [assisting, setAssisting] = useState(assist && host.ai);
+  // Loading the page again must not open it again.
+  useEffect(() => { if (assist) window.history.replaceState(null, '', `#/scenes/${scene.id}`); }, [assist, scene.id]);
   const dirty = value !== saved;
   const onLoaded = useCallback(() => setLoaded((now) => now + 1), []);
 
@@ -138,9 +143,11 @@ function Loaded({ scene, library }: { scene: SavedScene; library: Asset[] }) {
       }), node.id);
       setSelection({ kind: 'node', id: node.id });
       if (resized) toast.info(t('The model was brought to a size of 2 m. Change it under “Scale”.'));
+      return node.id;
     } catch (error) {
       console.error(error);
       toast.error(t('“{name}” could not be loaded.', { name: asset.name }));
+      return null;
     }
   }, [change]);
   const bring = useCallback((files: File[]) => {
@@ -274,6 +281,7 @@ function Loaded({ scene, library }: { scene: SavedScene; library: Asset[] }) {
               </>
             )}
             <span className="flex-1" />
+            {host.ai && !preview && <Button variant="ghost" size="sm" onClick={() => { setPlaying(false); setClock(null); setSelection(null); setAssisting(true); }}><Sparkles />{t('With AI')}</Button>}
             <Button variant="ghost" size="sm" aria-pressed={preview} onClick={() => { setPicking(null); setPlaying(false); setClock(null); setPreview(!preview); }}>{preview ? <Pencil /> : <Play />}{preview ? t('Edit') : t('Preview')}</Button>
           </div>
         )}
@@ -308,6 +316,7 @@ function Loaded({ scene, library }: { scene: SavedScene; library: Asset[] }) {
           {!preview && clock && <Timeline playing={playing} setPlaying={setPlaying} />}
         </div>
       </Editor>
+      {host.ai && <AiDialog open={assisting} onOpenChange={setAssisting} onTitle={(name) => { if (title === t('With AI') && name.trim()) set((now) => ({ ...now, title: name.trim() }), 'title'); }} />}
       <ConfirmDialog
         open={offer !== null} onOpenChange={(open) => { if (!open) setOffer(null); }} loading={creating} variant="default" title={t('Create a product from this configuration?')}
         description={t('WooCommerce gets a draft with the price, the options and a picture of this configuration. Visitors buy it as it is.')} confirmLabel={t('Create the product')}

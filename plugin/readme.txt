@@ -24,6 +24,10 @@ OpenVision puts interactive 3D on your website: products, rooms or anything else
 * Functions: decide what a click, a hover, the start or the end of an animation does.
 * One shortcode for the block editor, NCanvas and other page builders: [openvision id="12"]
 
+= AI =
+
+* With the AI of WordPress 7.0 or later: choose a model or a picture, say what you want, and get a finished scene that you can refine.
+
 = Configurator =
 
 * Steps with options that change the scene, and conditions between them.
@@ -36,7 +40,9 @@ OpenVision puts interactive 3D on your website: products, rooms or anything else
 
 == External services ==
 
-OpenVision sends nothing to its author, does not track anybody, and uses no external services. Scenes, models and scripts come from your own site.
+OpenVision sends nothing to its author and does not track anybody. Scenes, models and scripts come from your own site. It uses one other service, and only when you ask it to:
+
+* **Your AI provider.** When you create a scene with AI, your description and the names, sizes and parts of the objects are sent through WordPress to the provider that you have connected there. Files are not sent. Its terms and privacy policy apply.
 
 The interface links to the website of the author, to GitHub and to a page for donations. Nothing is loaded from them.
 

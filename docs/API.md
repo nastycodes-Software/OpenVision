@@ -3,7 +3,7 @@
 What themes and plugins can use. It is a preview like the plugin itself: names may still change.
 
 - [Shortcode](#shortcode)
-- [Filter](#filter)
+- [Filters](#filters)
 - [Events](#events)
 
 ## Shortcode
@@ -20,7 +20,7 @@ echo do_shortcode('[openvision id="12"]');
 
 If there is no scene with this number, visitors see nothing, and editors see a message.
 
-## Filter
+## Filters
 
 ### `openvision_capability`
 
@@ -30,6 +30,15 @@ have. Uploading files also needs `upload_files`, creating products `edit_product
 
 ```php
 add_filter('openvision_capability', fn (): string => 'manage_options');
+```
+
+### `openvision_ai_prompt`
+
+The question to the AI, before it is sent: a `WP_AI_Client_Prompt_Builder` of WordPress. OpenVision uses
+Ollama if it is connected, with `qwen3:8b` if that model is installed, and otherwise lets WordPress choose.
+
+```php
+add_filter('openvision_ai_prompt', fn ($prompt) => $prompt->using_model_preference(['ollama', 'gemma3:12b']));
 ```
 
 ## Events

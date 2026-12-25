@@ -24,7 +24,8 @@ export interface Editing {
   removeAsset: (id: number) => void;
   /** Uploads files; models and environments go into the scene at once. */
   bring: (files: File[]) => void;
-  place: (asset: Asset) => Promise<void>;
+  /** The id of the new node, or null if the file could not be loaded. */
+  place: (asset: Asset) => Promise<string | null>;
   busy: boolean;
   shop: Shop | null;
   /** The next click in the scene is the answer. */

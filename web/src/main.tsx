@@ -14,13 +14,14 @@ import './index.css';
 function App() {
   const route = useRoute();
   const pending = usePending();
-  const scene = /^#\/scenes\/(\d+)$/.exec(route)?.[1];
+  const scene = /^#\/scenes\/(\d+)(\/ai)?$/.exec(route);
+  const focus = scene !== null;
   // Before the screen is drawn, so a scene does not start in the smaller window.
-  useLayoutEffect(() => window.parent.openvisionFrame?.route(route, !!scene), [route, scene]);
+  useLayoutEffect(() => window.parent.openvisionFrame?.route(route, focus), [route, focus]);
   return (
     <>
-      <AppShell route={route} focus={!!scene}>
-        <Failure key={route}>{scene ? <SceneEditor id={Number(scene)} /> : route === '#/files' ? <Files /> : <Overview />}</Failure>
+      <AppShell route={route} focus={focus}>
+        <Failure key={route}>{scene ? <SceneEditor id={Number(scene[1])} assist={!!scene[2]} /> : route === '#/files' ? <Files /> : <Overview />}</Failure>
       </AppShell>
       <ConfirmDialog open={pending !== null} onOpenChange={(open) => { if (!open) answerPending(false); }} title={t('Leave without saving?')} description={t('Your changes will be lost.')} confirmLabel={t('Leave')} onConfirm={() => answerPending(true)} />
       <Toaster />

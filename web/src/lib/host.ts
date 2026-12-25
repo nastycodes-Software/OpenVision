@@ -7,7 +7,7 @@ interface WpMediaFrame {
 declare global {
   interface Window {
     /** What `OpenVision\Admin::app()` hands to the interface, `system` to administrators only. */
-    openvision: { rest: string; nonce: string; lang: 'de' | 'en'; base: string; shop: boolean; maxUpload: number; version: string; system?: { wordpress: string; php: string } };
+    openvision: { rest: string; nonce: string; lang: 'de' | 'en'; base: string; shop: boolean; ai: boolean; maxUpload: number; version: string; system?: { wordpress: string; php: string } };
     /** On the WordPress screen around this document (`resources/admin.js`). */
     openvisionFrame?: { route(hash: string, focus: boolean): void; toggleTheme(): void };
   }

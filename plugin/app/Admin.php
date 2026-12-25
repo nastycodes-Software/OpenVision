@@ -77,6 +77,7 @@ final class Admin
             'base' => $base,
             'shop' => Shop::active(),
             'maxUpload' => wp_max_upload_size(),
+            'ai' => Ai::available(),
             'version' => OPENVISION_VERSION,
             ...(current_user_can('manage_options') ? ['system' => ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION]] : []),
         ], JSON_HEX_TAG | JSON_HEX_AMP) . ';');

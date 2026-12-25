@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Copy, CopyPlus, Plus, Trash2 } from 'lucide-react';
+import { Box, Copy, CopyPlus, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { EmptyState, Page } from '@/components/AppShell';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { IconButton } from '@/components/Editor';
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { toast } from '@/components/ui/sonner';
 import { message, request, type SavedScene, type SceneSummary } from '@/lib/api';
+import { host } from '@/lib/host';
 import { t } from '@/lib/i18n';
 import { go } from '@/lib/router';
 import { TEMPLATES } from '@/lib/templates';
@@ -35,7 +36,7 @@ export function Overview() {
     try { await action(); } catch (error) { toast.error(message(error)); }
     setBusy(false);
   }
-  const create = (scene: object) => run(async () => { go(`#/scenes/${(await request<SavedScene>('POST', '/scenes', scene)).id}`); });
+  const create = (scene: object, then = '') => run(async () => { go(`#/scenes/${(await request<SavedScene>('POST', '/scenes', scene)).id}${then}`); });
   const remove = (scene: SceneSummary) => run(async () => {
     await request('DELETE', `/scenes/${scene.id}`);
     setData(([scenes]) => [scenes.filter(({ id }) => id !== scene.id)]);
@@ -69,6 +70,11 @@ export function Overview() {
         <DialogContent>
           <DialogHeader><DialogTitle>{t('New scene')}</DialogTitle><DialogDescription>{t('What do you want to start with? Everything can be changed later.')}</DialogDescription></DialogHeader>
           <DialogBody className="grid gap-2">
+            {host.ai && (
+              <button type="button" disabled={busy} onClick={() => void create({ title: t('With AI'), content: TEMPLATES[0]!.make() }, '/ai')} className="rounded-[var(--radius-md)] border border-[var(--color-border)] p-4 text-left transition-colors hover:border-[var(--color-accent)] disabled:opacity-50">
+                <span className="flex items-center gap-2 font-medium"><Sparkles className="size-4" aria-hidden />{t('With AI')}</span><span className="text-[13px] text-[var(--color-fg-muted)]">{t('Choose a model or a picture, say what you want, and get a finished scene.')}</span>
+              </button>
+            )}
             {TEMPLATES.map(({ name, text, make }) => (
               <button key={name} type="button" disabled={busy} onClick={() => void create({ title: t(name), content: make() })} className="rounded-[var(--radius-md)] border border-[var(--color-border)] p-4 text-left transition-colors hover:border-[var(--color-accent)] disabled:opacity-50">
                 <span className="block font-medium">{t(name)}</span><span className="text-[13px] text-[var(--color-fg-muted)]">{t(text)}</span>

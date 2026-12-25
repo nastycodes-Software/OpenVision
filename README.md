@@ -23,6 +23,9 @@ materials, light and animations, and product configurators that sell through Woo
 - A timeline for objects, parts of models, lights and the camera, and the animations in your models.
 - Functions: a click, a hover, or the start or end of an animation shows, hides, paints, plays, moves
   the camera, shows a text, opens a link, or sends an event to your own JavaScript.
+- With the AI of WordPress 7.0 or later: choose a model or a picture, say what you want, and get light,
+  colours, camera, motion and hotspots. Refine it in words or by hand. Works with
+  [Ollama](https://wordpress.org/plugins/ai-provider-for-ollama/) on your own computer.
 
 **Configurator**
 
@@ -37,7 +40,7 @@ materials, light and animations, and product configurators that sell through Woo
 - One shortcode, `[openvision id="12"]`, for the block editor (block "Shortcode"),
   [NCanvas](https://github.com/nastycodes-Software/NCanvas) and wherever else shortcodes run.
 - Scenes load when they come into view, behind a picture that is there at once.
-- No account, and nothing is loaded from other servers.
+- No account, and visitors load nothing from other servers.
 - An interface in English and German, light and dark.
 
 ## Install
